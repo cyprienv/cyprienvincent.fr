@@ -22,6 +22,8 @@ galerie/              → pages de chaque shooting
 
 assets/css/style.css  → tout le style (couleurs et police en haut du fichier)
 assets/js/main.js     → menu mobile, animations, visionneuse photo
+assets/js/patoune.js  → Monsieur Patoune, la recherche en bas à droite
+                        (nouvelle page = ajouter une ligne dans la liste PAGES en haut du fichier)
 assets/media/         → photos et vidéos, rangées par page
 ```
 
