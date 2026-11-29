@@ -36,8 +36,16 @@
   ];
 
   /* ---------- Réponses toutes faites ---------- */
-  var SALUT = /^(bonjour|bonsoir|salut|slt|hello|hey|coucou|yo|wesh|cc)\b/;
-  var MERCI = /^(merci|thanks|top|super|parfait|cool|ok|okay|d'accord|dac)\b/;
+  var PRESENTATION = "Je suis Monsieur Patoune, que puis-je faire pour vous ?";
+  var AU_REVOIR = /\b(au revoir|aurevoir|a plus|a\+|a toute|a bientot|a la prochaine|bye|bye bye|ciao|tchao|bonne journee|bonne soiree|bonne nuit|bonne fin de journee|adieu|je m en vais|je pars)\b/;
+  var IDENTITE = /\b(qui es tu|qui etes vous|t es qui|tu es qui|vous etes qui|c est qui|t es quoi|tu es quoi|es tu quoi|c est quoi toi|tu sers a quoi|tu fais quoi|t appelles comment|tu t appelles|comment tu t appelles|comment vous appelez|ton nom|votre nom|t es un robot|tu es un robot|es tu un robot|t es une ia|tu es une ia|es tu une ia|t es un bot|presente toi|presentez vous|qui est patoune|c est qui patoune|monsieur patoune)\b/;
+  var CA_VA = /\b(ca va|comment ca va|comment vas tu|comment allez vous|tu vas bien|vous allez bien|la forme)\b/;
+  var SALUT = /^(bonjour|bonsoir|salut|slt|hello|hey|coucou|yo|wesh|cc|hi|bjr)\b/;
+  var MERCI = /^(merci|thanks|top|super|parfait|cool|ok|okay|d accord|dac|genial|nickel)\b/;
+  var AIDE = /^(aide|help|aide moi|aidez moi|comment ca marche|je fais comment|tu peux faire quoi|que sais tu faire)$/;
+  var DECOR = "monsieur m mr patoune toi vous a le la mon cher chat beaucoup bien".split(" ");
+  /* nombre de vrais mots, sans « monsieur patoune », « toi », etc. */
+  function court(n, max) { return n.split(" ").filter(function (w) { return DECOR.indexOf(w) < 0; }).length <= max; }
   var STOP = "le la les un une des de du d l a au aux et ou en dans sur pour par avec je tu il on vous me te se mon ma mes ton ta tes son sa ses est sont as avez ai voir voudrais veux cherche cherches chercher trouver montre montrer moi quoi quel quelle quels quelles ce cet cette ces y t s qu que qui n ne pas plus tes".split(" ");
 
   /* ---------- Les dessins de Monsieur Patoune (14 × 14) ---------- */
@@ -90,6 +98,7 @@
     "@keyframes patIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}" +
     "@media (prefers-reduced-motion:reduce){.pat__msg,.pat__res{animation:none}.pat__btn{transition:none}}" +
     "body.no-scroll .pat{display:none;}" +
+    "@media (max-width:760px){.pat--pas-home{display:none;}}" +
     ".cursor.pat-mini{width:8px;height:8px;margin:-4px 0 0 -4px;}";
   var st = document.createElement("style");
   st.textContent = css;
@@ -98,6 +107,10 @@
   /* ---------- HTML ---------- */
   var box = document.createElement("div");
   box.className = "pat";
+  /* Sur téléphone, Monsieur Patoune n'apparaît que sur la page Home */
+  var ici = location.href.split(/[?#]/)[0];
+  var surHome = ici === ROOT || ici === ROOT + "index.html";
+  if (!surHome) box.classList.add("pat--pas-home");
   box.innerHTML =
     '<div class="pat__panel" id="pat-panel" aria-live="polite"></div>' +
     '<form class="pat__form" role="search">' +
@@ -250,11 +263,25 @@
   var occupe = false;
   function repond(q) {
     var n = norme(q);
-    if (SALUT.test(n) && n.split(" ").length <= 2) {
-      bulle("Bonjour !"); bulle("Vous cherchez quoi ?"); change("normal"); return;
+    if (AU_REVOIR.test(n) && court(n, 4)) {
+      bulle("Au revoir, à bientôt !");
+      setTimeout(function () { change("veille"); }, 1200); return;
     }
-    if (MERCI.test(n) && n.split(" ").length <= 2) {
+    if (SALUT.test(n) && court(n, 2)) {
+      bulle(/^bonsoir/.test(n) ? "Bonsoir !" : "Bonjour !"); bulle(PRESENTATION); change("normal"); return;
+    }
+    if (IDENTITE.test(n)) {
+      bulle(PRESENTATION); change("normal"); return;
+    }
+    if (CA_VA.test(n) && court(n, 4)) {
+      bulle("Ça va très bien, merci !"); bulle("Que puis-je faire pour vous ?"); change("normal"); return;
+    }
+    if (MERCI.test(n) && court(n, 2)) {
       bulle("Avec plaisir. Bonne visite !"); change("normal"); return;
+    }
+    if (AIDE.test(n)) {
+      bulle("Tapez un nom, un lieu ou un thème (parfum, basket, concert…) et je vous trouve la bonne page.");
+      puces(["Projets", "Concerts", "Galerie", "Contact"]); change("normal"); return;
     }
     if (/\b(mail|email|e mail|contacter|joindre|ecrire)\b/.test(n)) {
       bulle("Le plus simple, c'est par mail :");
