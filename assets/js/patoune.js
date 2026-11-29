@@ -16,7 +16,7 @@
     { t: "Galerie", u: "galerie.html", c: "Page", k: "galerie shootings shooting photos portrait portraits" },
     { t: "Contact", u: "contact.html", c: "Page", k: "contact contacter mail email adresse message devis tarif tarifs prix booking reserver dispo disponibilite collaboration collab travailler ensemble instagram tiktok youtube reseaux" },
 
-    { t: "Alpha Centauri", u: "projets/alpha-centauri.html", c: "Projet", k: "alpha centauri" },
+    { t: "Alpha Centauri", u: "projets/alpha-centauri.html", c: "Projet", k: "alpha centauri muscu musculation sport fitness salle gym entrainement bodybuilding" },
     { t: "Anton", u: "projets/anton.html", c: "Projet", k: "anton" },
     { t: "éléonore, La petite robe noire", u: "projets/eleonore-la-petite-robe-noire.html", c: "Projet", k: "eleonore petite robe noire guerlain parfum louvre pyramide paris seine pont mode botte" },
     { t: "Janane", u: "projets/janane.html", c: "Projet", k: "janane" },
