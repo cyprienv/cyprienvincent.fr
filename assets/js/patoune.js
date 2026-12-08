@@ -8,7 +8,8 @@
 
   /* ---------- Les pages du site ----------
      t = titre affiché, u = adresse (depuis la racine du site),
-     c = catégorie, k = mots-clés (séparés par des espaces)        */
+     c = catégorie, k = mots-clés (séparés par des espaces),
+     ig = lien Instagram (reel ou post), yt = lien YouTube — facultatifs        */
   var PAGES = [
     { t: "Accueil", u: "index.html", c: "Page", k: "accueil home moi qui suis je presentation cyprien vincent photographe videaste directeur artistique designer clients confiance" },
     { t: "Projets", u: "projets.html", c: "Page", k: "projets direction artistique video clip film photo realisation" },
@@ -16,23 +17,23 @@
     { t: "Galerie", u: "galerie.html", c: "Page", k: "galerie shootings shooting photos portrait portraits" },
     { t: "Contact", u: "contact.html", c: "Page", k: "contact contacter mail email adresse message devis tarif tarifs prix booking reserver dispo disponibilite collaboration collab travailler ensemble instagram tiktok youtube reseaux" },
 
-    { t: "Alpha Centauri", u: "projets/alpha-centauri.html", c: "Projet", k: "alpha centauri muscu musculation sport fitness salle gym entrainement bodybuilding" },
-    { t: "Anton", u: "projets/anton.html", c: "Projet", k: "anton" },
-    { t: "éléonore, La petite robe noire", u: "projets/eleonore-la-petite-robe-noire.html", c: "Projet", k: "eleonore petite robe noire guerlain parfum louvre pyramide paris seine pont mode botte" },
-    { t: "Janane", u: "projets/janane.html", c: "Projet", k: "janane" },
-    { t: "King, Bleuenn, Janane", u: "projets/king-bleuenn-janane.html", c: "Projet", k: "king bleuenn janane" },
-    { t: "Marcus, bleu de Chanel", u: "projets/marcus-bleu-de-chanel.html", c: "Projet", k: "marcus bleu chanel parfum exclusif flacon coffret portrait pub publicite" },
-    { t: "Matheus", u: "projets/matheus.html", c: "Projet", k: "matheus defense grande arche cravate cuir costume paris reflet" },
-    { t: "Néo", u: "projets/neo.html", c: "Projet", k: "neo basket ballon nike canape sweat chemise ecouteurs" },
-    { t: "Otmane", u: "projets/otmane.html", c: "Projet", k: "otmane" },
+    { t: "Alpha Centauri", u: "projets/alpha-centauri.html", c: "Projet", k: "alpha centauri muscu musculation sport fitness salle gym entrainement bodybuilding", ig: "https://www.instagram.com/cyprien.vincent/reel/DcL_k0NDGuv/" },
+    { t: "Anton", u: "projets/anton.html", c: "Projet", k: "anton", ig: "https://www.instagram.com/cyprien.vincent/reel/DXcJwkKEv4k/" },
+    { t: "éléonore, La petite robe noire", u: "projets/eleonore-la-petite-robe-noire.html", c: "Projet", k: "eleonore petite robe noire guerlain parfum louvre pyramide paris seine pont mode botte", ig: "https://www.instagram.com/cyprien.vincent/reel/DcwCrESj7wt/" },
+    { t: "Janane", u: "projets/janane.html", c: "Projet", k: "janane", ig: "https://www.instagram.com/cyprien.vincent/reel/DTLUcF8E-_c/" },
+    { t: "King, Bleuenn, Janane", u: "projets/king-bleuenn-janane.html", c: "Projet", k: "king bleuenn janane", ig: "https://www.instagram.com/cyprien.vincent/reel/DVJfWmNCSpO/" },
+    { t: "Marcus, bleu de Chanel", u: "projets/marcus-bleu-de-chanel.html", c: "Projet", k: "marcus bleu chanel parfum exclusif flacon coffret portrait pub publicite", ig: "https://www.instagram.com/cyprien.vincent/reel/DfktJTHlG8R/" },
+    { t: "Matheus", u: "projets/matheus.html", c: "Projet", k: "matheus defense grande arche cravate cuir costume paris reflet", ig: "https://www.instagram.com/cyprien.vincent/reel/DdCESN9iPzm/" },
+    { t: "Néo", u: "projets/neo.html", c: "Projet", k: "neo basket ballon nike canape sweat chemise ecouteurs", ig: "https://www.instagram.com/cyprien.vincent/reel/DceBKUziOyt/" },
+    { t: "Otmane", u: "projets/otmane.html", c: "Projet", k: "otmane", ig: "https://www.instagram.com/cyprien.vincent/reel/DRxJIP2kxZW/" },
 
-    { t: "Adam évolution", u: "galerie/adam.html", c: "Shooting", k: "adam evolution" },
-    { t: "Daniella", u: "galerie/daniella.html", c: "Shooting", k: "daniella" },
-    { t: "Klervie", u: "galerie/klervie.html", c: "Shooting", k: "klervie" },
-    { t: "Shooting Marcus", u: "galerie/marcus.html", c: "Shooting", k: "marcus basket terrain heure doree polas pola polaroid chaine bracelet debardeur" },
-    { t: "Matthis Go Muscu", u: "galerie/matthis.html", c: "Shooting", k: "matthis go muscu musculation sport fitness salle" },
+    { t: "Adam évolution", u: "galerie/adam.html", c: "Shooting", k: "adam evolution", ig: "https://www.instagram.com/cyprien.vincent/p/DecMAmoiJ6K/" },
+    { t: "Daniella", u: "galerie/daniella.html", c: "Shooting", k: "daniella", ig: "https://www.instagram.com/cyprien.vincent/p/DfXhKbBjKAP/" },
+    { t: "Klervie", u: "galerie/klervie.html", c: "Shooting", k: "klervie", ig: "https://www.instagram.com/cyprien.vincent/p/DfW5-pciGtj/" },
+    { t: "Shooting Marcus", u: "galerie/marcus.html", c: "Shooting", k: "marcus basket terrain heure doree polas pola polaroid chaine bracelet debardeur", ig: "https://www.instagram.com/cyprien.vincent/p/DeuNk7rgYH8/" },
+    { t: "Matthis Go Muscu", u: "galerie/matthis.html", c: "Shooting", k: "matthis go muscu musculation sport fitness salle", ig: "https://www.instagram.com/cyprien.vincent/p/Df7oBKJIbNW/" },
 
-    { t: "Furi Club", u: "concerts/furi-club.html", c: "Concert", k: "furi club furiclub showcase dj platines lumiere rouge neons foule bar soiree danse" }
+    { t: "Furi Club", u: "concerts/furi-club.html", c: "Concert", k: "furi club furiclub showcase dj platines lumiere rouge neons foule bar soiree danse", yt: "https://youtu.be/wKOQGRI2BKs" }
   ];
 
   /* ---------- Réponses toutes faites ---------- */
@@ -88,6 +89,9 @@
     ".pat__msg--moi{background:#222;color:#fff;}" +
     ".pat__res{display:flex;flex-direction:column;align-items:flex-end;gap:6px;animation:patIn .25s ease both;}" +
     ".pat__res a,.pat__chip{display:block;background:#fff;color:#0f0f0f;font:inherit;font-size:15px;padding:8px 12px;border:0;text-align:right;cursor:pointer;text-decoration:none;transition:background .2s ease,color .2s ease;}" +
+    ".pat__soc{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 4px;}" +
+    ".pat__res .pat__soc a{background:#222;color:#fff;font-size:13px;padding:6px 10px;}" +
+    ".pat__res .pat__soc a:hover{background:#fff;color:#0f0f0f;}" +
     ".pat__res a small{display:block;font-size:12px;opacity:.55;margin-bottom:2px;}" +
     ".pat__res a:hover,.pat__chip:hover{background:#222;color:#fff;}" +
     ".pat__form{display:none;width:min(380px,calc(100vw - 32px));}" +
@@ -197,6 +201,21 @@
       a.firstChild.textContent = it.c;
       a.lastChild.textContent = it.t;
       d.appendChild(a);
+      /* liens Instagram / YouTube de la page, juste en dessous */
+      var soc = [];
+      if (it.ig) soc.push([/\/reel\//.test(it.ig) ? "Voir le reel ↗" : "Voir sur Instagram ↗", it.ig]);
+      if (it.yt) soc.push(["Voir sur YouTube ↗", it.yt]);
+      if (soc.length) {
+        var row = document.createElement("div");
+        row.className = "pat__soc";
+        soc.forEach(function (l) {
+          var b = document.createElement("a");
+          b.href = l[1]; b.target = "_blank"; b.rel = "noopener";
+          b.textContent = l[0];
+          row.appendChild(b);
+        });
+        d.appendChild(row);
+      }
     });
     panel.appendChild(d);
     panel.scrollTop = panel.scrollHeight;
@@ -286,6 +305,10 @@
     if (/\b(mail|email|e mail|contacter|joindre|ecrire)\b/.test(n)) {
       bulle("Le plus simple, c'est par mail :");
       liens([{ t: "cyprien.vincent@outlook.fr", u: "mailto:cyprien.vincent@outlook.fr", c: "Mail", ext: true }, PAGES[4]]);
+      change("normal"); return;
+    }
+    if (/\b(youtube|yt|chaine)\b/.test(n) && court(n, 3)) {
+      liens([{ t: "@cyprien.vincent", u: "https://www.youtube.com/@cyprien.vincent", c: "YouTube", ext: true }]);
       change("normal"); return;
     }
     if (/\b(insta|instagram)\b/.test(n)) {
