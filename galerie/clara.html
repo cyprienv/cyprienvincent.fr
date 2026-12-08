@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara — Cyprien Vincent</title>
+  <meta name="description" content="Shooting photo Clara.">
+  <meta property="og:title" content="Clara — Cyprien Vincent">
+  <meta property="og:description" content="Shooting photo Clara.">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="icon" href="../assets/media/home/avatar.jpg">
+  <link rel="preload" href="../assets/fonts/subjectivity-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a class="nav__brand" href="../index.html">
+      <img src="../assets/media/home/avatar.jpg" alt="" width="50" height="50">
+      <span>Cyprien Vincent</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav__links">
+        <li><a class="btn" href="../index.html">Home</a></li>
+        <li><a class="btn" href="../projets.html">Projets</a></li>
+        <li><a class="btn" href="../concerts.html">Concerts</a></li>
+        <li><a class="btn is-active" href="../galerie.html" aria-current="page">Galerie</a></li>
+        <li><a class="btn" href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__top">
+      <span>Cyprien Vincent</span>
+      <button class="btn menu__close" type="button">Retour</button>
+    </div>
+    <ul class="menu__links">
+      <li><a class="btn" href="../index.html">Home</a></li>
+      <li><a class="btn" href="../projets.html">Projets</a></li>
+      <li><a class="btn" href="../concerts.html">Concerts</a></li>
+      <li><a class="btn" href="../galerie.html">Galerie</a></li>
+      <li><a class="btn" href="../contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="hero hero--g">
+      <div class="hero__media"><img src="../assets/media/galerie/clara/hero.jpg" alt="" fetchpriority="high"></div>
+      <div class="hero__text">
+        <p class="hero__kicker">Shooting</p>
+        <h1 class="hero__title">Clara</h1>
+      </div>
+    </section>
+    <section class="g-row g-row--3">
+      <img src="../assets/media/galerie/clara/1.jpg" alt="Clara" data-lightbox loading="lazy">
+      <img src="../assets/media/galerie/clara/2.jpg" alt="Clara" data-lightbox loading="lazy">
+      <img src="../assets/media/galerie/clara/3.jpg" alt="Clara" data-lightbox loading="lazy">
+    </section>
+    <section class="g-more" style="--b: 122">
+      <div class="g-row g-row--2">
+        <img src="../assets/media/galerie/clara/4.jpg" alt="Clara" data-lightbox loading="lazy">
+        <img src="../assets/media/galerie/clara/5.jpg" alt="Clara" data-lightbox loading="lazy">
+      </div>
+      <div class="g-more__inner">
+        <h2>Voir plus de photos<br>du shooting</h2>
+        <!-- LIEN : bouton « Post sur Instagram » -->
+          <a class="btn" href="https://www.instagram.com/cyprien.vincent/p/DgfisP9owTl/" target="_blank" rel="noopener">Post sur Instagram</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Cyprien Vincent 2026</span>
+    <a href="../contact.html">Contact</a>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
