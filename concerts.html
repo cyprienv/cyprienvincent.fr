@@ -51,7 +51,7 @@
 
   <main>
     <section id="hero-pick" class="hero hero--pick ">
-      <div class="hero__media"><img id="hero-img" src="assets/media/concerts/concert-1.jpg" alt="" fetchpriority="high"></div>
+      <div class="hero__media"><img id="hero-img" src="assets/media/concerts/cartes/furi-club.jpg" alt="" fetchpriority="high"></div>
       <div class="hero__text">
         <p class="hero__kicker">Photos et vidéos de</p>
         <h1 class="hero__title">Concerts</h1>
@@ -64,7 +64,7 @@
            Pour ajouter un projet : ajoute une ligne {img, name, url} dans la liste. -->
       <script>
         (function () {
-          var pool = [{"img": "assets/media/concerts/concert-1.jpg", "name": "Furi Club", "url": "concerts/furi-club.html"}];
+          var pool = [{"img": "assets/media/concerts/cartes/furi-club.jpg", "name": "Furi Club", "url": "concerts/furi-club.html"}, {"img": "assets/media/concerts/cartes/la-bringue.jpg", "name": "La bringue", "url": "concerts/la-bringue.html"}, {"img": "assets/media/concerts/cartes/rsko.jpg", "name": "RSKO", "url": "concerts/rsko.html"}, {"img": "assets/media/concerts/cartes/dajak.jpg", "name": "Dajak", "url": "concerts/dajak.html"}];
           var last = null;
           try { last = sessionStorage.getItem("hero-concerts.html"); } catch (e) {}
           var choices = pool.length > 1 ? pool.filter(function (p) { return p.url !== last; }) : pool;
@@ -80,8 +80,11 @@
     </section>
 
     <!-- Pour ajouter un concert : copie un bloc <a class="card">…</a> et change le lien, la photo et le nom -->
-    <section class="list">
-      <a class="card reveal" href="concerts/furi-club.html"><img src="assets/media/concerts/concert-1.jpg" alt="Showcase au Furi Club" loading="lazy"><span class="card__label">Furi Club</span></a>
+    <section class="list list--p">
+      <a class="card reveal" href="concerts/furi-club.html"><img src="assets/media/concerts/cartes/furi-club.jpg" alt="Furi Club" loading="lazy"><span class="card__label">Furi Club</span></a>
+      <a class="card reveal" href="concerts/la-bringue.html"><img src="assets/media/concerts/cartes/la-bringue.jpg" alt="La bringue" loading="lazy"><span class="card__label">La bringue</span></a>
+      <a class="card reveal" href="concerts/rsko.html"><img src="assets/media/concerts/cartes/rsko.jpg" alt="RSKO" loading="lazy"><span class="card__label">RSKO</span></a>
+      <a class="card reveal" href="concerts/dajak.html"><img src="assets/media/concerts/cartes/dajak.jpg" alt="Dajak" loading="lazy"><span class="card__label">Dajak</span></a>
     </section>
 
   </main>
