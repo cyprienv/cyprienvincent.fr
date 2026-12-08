@@ -74,7 +74,7 @@
     /* même départ que le rideau CSS (0,1 s après l'ouverture de la page) */
     var arrive = pat.animate([{ transform: "none" }, { transform: "translateY(100%)" }],
       { duration: 800, delay: 100 - performance.now(), easing: EASE, fill: "forwards" });
-    arrive.onfinish = function () { if (!document.documentElement.classList.contains("is-leaving")) { clearInterval(patTimer); patTimer = null; } };
+    arrive.onfinish = function () { if (!document.documentElement.classList.contains("is-leaving")) { clearInterval(patTimer); patTimer = null; pat.style.visibility = "hidden"; } };
   }
 
   document.addEventListener("click", function (e) {
@@ -86,6 +86,7 @@
     if (url.pathname === location.pathname && url.hash) return;
     e.preventDefault();
     document.documentElement.classList.add("is-leaving");
+    pat.style.visibility = "visible";
     if (!patTimer) patTimer = setInterval(patFrame, 110);
     if (pat.animate) pat.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 550, easing: EASE, fill: "forwards" });
     setTimeout(function () { location.href = url.href; }, 550);

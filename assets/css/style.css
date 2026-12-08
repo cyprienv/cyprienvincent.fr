@@ -325,7 +325,7 @@ html.is-leaving body::after { transform: none; pointer-events: auto; }
 }
 .curtain-pat span { width: 64px; height: 64px; padding: 6px; background: #fff; display: block; }
 .curtain-pat canvas { width: 52px; height: 52px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-@keyframes curtain-down { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes curtain-down { from { transform: none; } 99% { visibility: visible; } to { transform: translateY(100%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   body::before { animation: none; transform: translateY(100%); }
