@@ -50,6 +50,33 @@
 
   /* ---------- Rideau noir au changement de page ---------- */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Monsieur Patoune « qui travaille » au milieu du rideau */
+  var pat = document.createElement("div");
+  pat.className = "curtain-pat";
+  pat.setAttribute("aria-hidden", "true");
+  pat.innerHTML = '<span><canvas width="14" height="14"></canvas></span>';
+  document.body.appendChild(pat);
+  var pctx = pat.querySelector("canvas").getContext("2d");
+  var TETE = ["..............", "..............", "....X.........", "...X.X...X....", "...X.X..X.X...", "..X...XX..X...", "..X........X..", "..X........X..", "..X........X..", "..X........X..", "...X......X...", "....XXXXXX....", "..............", ".............."];
+  var VAGUE = [[], [4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9]];
+  var pt = 0;
+  function patFrame() {
+    var c = pt++ % 10, haut = c < 8 ? VAGUE[c] : VAGUE[0];
+    pctx.clearRect(0, 0, 14, 14);
+    pctx.fillStyle = "#0f0f0f";
+    for (var y = 0; y < 14; y++) for (var x = 0; x < 14; x++) if (TETE[y][x] === "X") pctx.fillRect(x, y, 1, 1);
+    for (var xx = 4; xx <= 9; xx++) pctx.fillRect(xx, haut.indexOf(xx) >= 0 ? 7 : 8, 1, 1);
+  }
+  patFrame();
+  var patTimer = reduce ? null : setInterval(patFrame, 110);
+  var EASE = "cubic-bezier(.7, 0, .2, 1)";
+  if (!reduce && pat.animate) {
+    /* même départ que le rideau CSS (0,1 s après l'ouverture de la page) */
+    var arrive = pat.animate([{ transform: "none" }, { transform: "translateY(100%)" }],
+      { duration: 800, delay: 100 - performance.now(), easing: EASE, fill: "forwards" });
+    arrive.onfinish = function () { if (!document.documentElement.classList.contains("is-leaving")) { clearInterval(patTimer); patTimer = null; } };
+  }
+
   document.addEventListener("click", function (e) {
     if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest("a[href]");
@@ -59,11 +86,16 @@
     if (url.pathname === location.pathname && url.hash) return;
     e.preventDefault();
     document.documentElement.classList.add("is-leaving");
+    if (!patTimer) patTimer = setInterval(patFrame, 110);
+    if (pat.animate) pat.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 550, easing: EASE, fill: "forwards" });
     setTimeout(function () { location.href = url.href; }, 550);
   });
   /* Retour arrière du navigateur : on enlève le rideau */
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) document.documentElement.classList.remove("is-leaving");
+    if (e.persisted) {
+      document.documentElement.classList.remove("is-leaving");
+      if (pat.animate) pat.animate([{ transform: "translateY(100%)" }], { duration: 0, fill: "forwards" });
+    }
   });
 
   /* ---------- Apparition au scroll ---------- */

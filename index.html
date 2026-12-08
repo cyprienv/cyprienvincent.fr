@@ -66,10 +66,48 @@
     <section class="section">
       <h2 class="section__title reveal">Les projets récents</h2>
       <div class="recent">
-        <a class="card reveal" href="projets.html"><img src="assets/media/home/recent-projets.jpg" alt="Projet éléonore, la petite robe noire" loading="lazy"><span class="card__label">Projets</span></a>
-        <a class="card reveal" href="concerts.html"><img src="assets/media/home/recent-concerts.jpg" alt="DJ sur scène sous lumière rouge" loading="lazy"><span class="card__label">Concerts</span></a>
-        <a class="card reveal" href="galerie.html"><img src="assets/media/home/recent-galerie.jpg" alt="Portrait de Marcus" loading="lazy"><span class="card__label">Galerie</span></a>
+        <div class="hcard reveal" data-pool="projets">
+          <a class="hcard__bg" href="projets.html" aria-label="Projets"><img src="assets/media/projets/marcus-bleu-de-chanel/marcus-chanel-8.jpg" alt="" loading="lazy"></a>
+          <a class="hcard__title" href="projets.html">Projets</a>
+          <div class="hcard__bottom">
+            <p class="hcard__name">Marcus — bleu de Chanel</p>
+            <a class="btn hcard__btn" href="projets/marcus-bleu-de-chanel.html">Voir plus de photos</a>
+          </div>
+        </div>
+        <div class="hcard reveal" data-pool="concerts">
+          <a class="hcard__bg" href="concerts.html" aria-label="Concerts"><img src="assets/media/concerts/concert-1.jpg" alt="" loading="lazy"></a>
+          <a class="hcard__title" href="concerts.html">Concerts</a>
+          <div class="hcard__bottom">
+            <p class="hcard__name">Furi Club</p>
+            <a class="btn hcard__btn" href="concerts/furi-club.html">Voir plus de photos</a>
+          </div>
+        </div>
+        <div class="hcard reveal" data-pool="galerie">
+          <a class="hcard__bg" href="galerie.html" aria-label="Galerie"><img src="assets/media/galerie/clara/hero.jpg" alt="" loading="lazy"></a>
+          <a class="hcard__title" href="galerie.html">Galerie</a>
+          <div class="hcard__bottom">
+            <p class="hcard__name">Clara</p>
+            <a class="btn hcard__btn" href="galerie/clara.html">Voir plus de photos</a>
+          </div>
+        </div>
       </div>
+      <!-- Chaque carte affiche un projet tiré au hasard dans sa catégorie.
+           Pour ajouter un projet : ajoute une ligne {img, name, url} dans la bonne liste. -->
+      <script>
+        (function () {
+          var pools = {"projets": [{"img": "assets/media/projets/marcus-bleu-de-chanel/marcus-chanel-8.jpg", "name": "Marcus — bleu de Chanel", "url": "projets/marcus-bleu-de-chanel.html"}, {"img": "assets/media/projets/matheus/matheus-large-10.jpg", "name": "Matheus", "url": "projets/matheus.html"}, {"img": "assets/media/projets/eleonore/eleonore-9.jpg", "name": "éléonore — La petite robe noire", "url": "projets/eleonore-la-petite-robe-noire.html"}, {"img": "assets/media/projets/neo/neo-hero.jpg", "name": "Néo", "url": "projets/neo.html"}, {"img": "assets/media/projets/alpha-centauri/hero.jpg", "name": "Alpha Centauri", "url": "projets/alpha-centauri.html"}, {"img": "assets/media/projets/anton/hero.jpg", "name": "Anton", "url": "projets/anton.html", "dark": 1}, {"img": "assets/media/projets/king-bleuenn-janane/hero.jpg", "name": "King, Bleuenn, Janane", "url": "projets/king-bleuenn-janane.html"}, {"img": "assets/media/projets/janane/hero.jpg", "name": "Janane", "url": "projets/janane.html"}, {"img": "assets/media/projets/otmane/hero.jpg", "name": "Otmane", "url": "projets/otmane.html"}], "concerts": [{"img": "assets/media/concerts/concert-1.jpg", "name": "Furi Club", "url": "concerts/furi-club.html"}], "galerie": [{"img": "assets/media/galerie/clara/hero.jpg", "name": "Clara", "url": "galerie/clara.html"}, {"img": "assets/media/galerie/matthis/hero.jpg", "name": "Matthis Go Muscu", "url": "galerie/matthis.html"}, {"img": "assets/media/galerie/marcus/marcus-1-1.jpg", "name": "Shooting Marcus", "url": "galerie/marcus.html"}, {"img": "assets/media/galerie/klervie/hero.jpg", "name": "Klervie", "url": "galerie/klervie.html"}, {"img": "assets/media/galerie/daniella/hero.jpg", "name": "Daniella", "url": "galerie/daniella.html"}, {"img": "assets/media/galerie/adam/hero.jpg", "name": "Adam évolution", "url": "galerie/adam.html"}]};
+          document.querySelectorAll(".hcard[data-pool]").forEach(function (c) {
+            var pool = pools[c.dataset.pool], key = "home-" + c.dataset.pool, last = null;
+            try { last = sessionStorage.getItem(key); } catch (e) {}
+            var choix = pool.length > 1 ? pool.filter(function (p) { return p.url !== last; }) : pool;
+            var p = choix[Math.floor(Math.random() * choix.length)];
+            try { sessionStorage.setItem(key, p.url); } catch (e) {}
+            c.querySelector("img").src = p.img;
+            c.querySelector(".hcard__name").textContent = p.name;
+            c.querySelector(".hcard__btn").href = p.url;
+          });
+        })();
+      </script>
     </section>
 
     <section class="about">

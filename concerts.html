@@ -50,12 +50,33 @@
   </div>
 
   <main>
-    <section class="hero ">
-      <div class="hero__media"><img src="assets/media/concerts/hero.jpg" alt="" fetchpriority="high"></div>
+    <section id="hero-pick" class="hero hero--pick ">
+      <div class="hero__media"><img id="hero-img" src="assets/media/concerts/concert-1.jpg" alt="" fetchpriority="high"></div>
       <div class="hero__text">
         <p class="hero__kicker">Photos et vidéos de</p>
         <h1 class="hero__title">Concerts</h1>
       </div>
+      <div class="hero__pick">
+        <p class="hero__pick-name" id="hero-name">Furi Club</p>
+        <a class="btn" id="hero-link" href="concerts/furi-club.html">Voir le concert</a>
+      </div>
+      <!-- Photo d'en-tête tirée au hasard à chaque chargement.
+           Pour ajouter un projet : ajoute une ligne {img, name, url} dans la liste. -->
+      <script>
+        (function () {
+          var pool = [{"img": "assets/media/concerts/concert-1.jpg", "name": "Furi Club", "url": "concerts/furi-club.html"}];
+          var last = null;
+          try { last = sessionStorage.getItem("hero-concerts.html"); } catch (e) {}
+          var choices = pool.length > 1 ? pool.filter(function (p) { return p.url !== last; }) : pool;
+          var p = choices[Math.floor(Math.random() * choices.length)];
+          try { sessionStorage.setItem("hero-concerts.html", p.url); } catch (e) {}
+          document.getElementById("hero-img").src = p.img;
+          document.getElementById("hero-name").textContent = p.name;
+          document.getElementById("hero-link").href = p.url;
+          document.getElementById("hero-pick").classList.toggle("hero--dark", !!p.dark);
+          document.documentElement.classList.toggle("hero-dark", !!p.dark);
+        })();
+      </script>
     </section>
 
     <!-- Pour ajouter un concert : copie un bloc <a class="card">…</a> et change le lien, la photo et le nom -->
