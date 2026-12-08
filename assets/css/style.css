@@ -284,10 +284,34 @@ body.no-scroll { overflow: hidden; }
 .lightbox__count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 15px; opacity: .7; }
 
 /* ---------- Animations d'apparition ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* Plus d'apparition en fondu : tout est visible directement */
+.reveal, .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Cartes empilées (Projets, Concerts, Galerie) ----------
+   Chaque carte reste collée en haut de l'écran pendant le défilement,
+   et la suivante vient passer par-dessus. */
+.list .card {
+  position: sticky;
+  top: max(20px, calc(50vh - (min(100vw, 1440px) - 2 * clamp(20px, 7vw, 102px)) * 695 / 1236 / 2));
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, .55);
+}
+.list .card:first-child { box-shadow: none; }
+
+/* ---------- Transition entre les pages : rideau noir ----------
+   À l'arrivée sur une page, le noir couvre tout puis redescend.
+   Au clic sur un lien, il remonte du bas pour couvrir la page. */
+body::before, body::after {
+  content: ""; position: fixed; inset: 0; z-index: 500;
+  background: #000; pointer-events: none;
+}
+body::before { animation: curtain-down .8s cubic-bezier(.7, 0, .2, 1) .1s both; }
+body::after { transform: translateY(100%); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+html.is-leaving body::after { transform: none; pointer-events: auto; }
+@keyframes curtain-down { from { transform: none; } to { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  body::before { animation: none; transform: translateY(100%); }
+  body::after { transition: none; }
   html { scroll-behavior: auto; }
 }
 

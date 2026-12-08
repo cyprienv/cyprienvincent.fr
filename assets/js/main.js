@@ -47,6 +47,25 @@
     if (p && p.catch) p.catch(function () {});
   });
 
+
+  /* ---------- Rideau noir au changement de page ---------- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", function (e) {
+    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    document.documentElement.classList.add("is-leaving");
+    setTimeout(function () { location.href = url.href; }, 550);
+  });
+  /* Retour arrière du navigateur : on enlève le rideau */
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) document.documentElement.classList.remove("is-leaving");
+  });
+
   /* ---------- Apparition au scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
