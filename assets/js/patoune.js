@@ -304,7 +304,7 @@
     }
     if (/\b(mail|email|e mail|contacter|joindre|ecrire)\b/.test(n)) {
       bulle("Le plus simple, c'est par mail :");
-      liens([{ t: "cyprien.vincent@outlook.fr", u: "mailto:cyprien.vincent@outlook.fr", c: "Mail", ext: true }, PAGES[4]]);
+      liens([{ t: "cyprienvincent.photos@gmail.com", u: "mailto:cyprienvincent.photos@gmail.com", c: "Mail", ext: true }, PAGES[4]]);
       change("normal"); return;
     }
     if (/\b(youtube|yt|chaine)\b/.test(n) && court(n, 3)) {
