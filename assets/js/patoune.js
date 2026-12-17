@@ -315,6 +315,13 @@
       liens([{ t: "@cyprien.vincent", u: "https://www.instagram.com/cyprien.vincent/", c: "Instagram", ext: true }]);
       change("normal"); return;
     }
+    if (/\bwagon\b/.test(n)) {
+      bulle("Je vous emmène chez Wagon !");
+      liens([{ t: "Wagon", u: "https://cyprienv.github.io/wagon.fr/", c: "Lien", ext: true }]);
+      change("normal");
+      setTimeout(function () { window.location.href = "https://cyprienv.github.io/wagon.fr/"; }, 900);
+      return;
+    }
     var r = cherche(q);
     if (r.length) {
       bulle(r.length === 1 ? "J'ai trouvé ça :" : "J'ai trouvé " + r.length + " pages :");
